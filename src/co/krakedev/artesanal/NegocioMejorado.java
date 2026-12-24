@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class NegocioMejorado {
 	
 	 private ArrayList<Maquina> maquinas =new ArrayList<>();
-	 private ArrayList<Cliente> clientes;
+	 private ArrayList<Cliente> clientes = new ArrayList<>();
 
 	 private int ultimoCodigo = 100;
 
@@ -79,4 +79,39 @@ public class NegocioMejorado {
 
 	        clientes.add(cliente);
 	    }
+	    
+	    public ArrayList<Cliente> getClientes() {
+	        return clientes;
+	    }
+	    
+	    public Cliente buscarClientePorCedula(String cedula) {
+
+	        for (int i = 0; i < clientes.size(); i++) {
+
+	            Cliente cliente = clientes.get(i);
+
+	            if (cliente.getCedula().equals(cedula)) {
+
+	                return cliente;
+	            }
+	        }
+
+	        return null;
+	    }
+	    
+	    public Cliente buscarClientePorCodigo(int codigo) {
+
+	        for (int i = 0; i < clientes.size(); i++) {
+
+	            Cliente cliente = clientes.get(i);
+
+	            if (cliente.getCodigo() == codigo) {
+
+	                return cliente;
+	            }
+	        }
+
+	        return null;
+	    }
+	    
 }
