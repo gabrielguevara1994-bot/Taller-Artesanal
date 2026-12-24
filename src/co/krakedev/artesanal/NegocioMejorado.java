@@ -1,0 +1,48 @@
+package co.krakedev.artesanal;
+
+import java.util.ArrayList;
+
+public class NegocioMejorado {
+	
+	 private ArrayList<Maquina> maquinas =new ArrayList<>();
+
+	    public ArrayList<Maquina> getMaquinas() {
+	        return maquinas;
+	    }
+
+	    public void setMaquinas(ArrayList<Maquina> maquinas) {
+	        this.maquinas = maquinas;
+	    }
+
+	    public String generarCodigo() {
+
+	        int numero = (int)(Math.random() * 100) + 1;
+
+	        String codigo = "M-" + numero;
+
+	        return codigo;
+	    }
+	    
+	    public void agregarMaquina(String nombreCerveza,
+	            String descripcion, double precioPorMl) {
+
+	        String codigo = generarCodigo();
+
+	        Maquina maquina = new Maquina(
+	            nombreCerveza, descripcion, precioPorMl, codigo
+	        );
+
+	        maquinas.add(maquina);
+	    }
+	    
+	    public void cargarMaquinas() {
+
+	        for (int i = 0; i < maquinas.size(); i++) {
+
+	            Maquina maquina = maquinas.get(i);
+
+	            maquina.llenarMaquina();
+	        }
+	    }
+	    
+}
