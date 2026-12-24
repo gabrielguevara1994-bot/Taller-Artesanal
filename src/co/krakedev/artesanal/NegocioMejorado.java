@@ -114,4 +114,41 @@ public class NegocioMejorado {
 	        return null;
 	    }
 	    
+	    public void consumirCerveza(int codigoCliente,
+	            String codigoMaquina, double cantidad) {
+
+	        Maquina maquina = recuperarMaquina(codigoMaquina);
+
+	        Cliente cliente = buscarClientePorCodigo(codigoCliente);
+
+	        if (maquina == null || cliente == null) {
+	            return;
+	        }
+
+	        double valorConsumido = maquina.servirCerveza(cantidad);
+	        registrarConsumo(cliente, valorConsumido);
+	    }
+	    
+	    public void registrarConsumo(Cliente cliente, double valorConsumido) {
+
+	        double totalAnterior = cliente.getTotalConsumido();
+
+	        double nuevoTotal = totalAnterior + valorConsumido;
+
+	        cliente.setTotalConsumido(nuevoTotal);
+	    }
+	    
+	    public double consultarValorVendido() {
+
+	        double totalVendido = 0;
+
+	        for (int i = 0; i < clientes.size(); i++) {
+
+	            Cliente cliente = clientes.get(i);
+
+	            totalVendido = totalVendido + cliente.getTotalConsumido();
+	        }
+
+	        return totalVendido;
+	    }
 }

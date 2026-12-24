@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
+import co.krakedev.artesanal.Cliente;
 import co.krakedev.artesanal.Maquina;
 import co.krakedev.artesanal.NegocioMejorado;
 
@@ -82,4 +83,63 @@ public class TestNegocioMejorado {
         assertEquals(1, negocio.getMaquinas().size());
     }
     
+    @Test
+    public void testConsumirCerveza() {
+
+        NegocioMejorado negocio = new NegocioMejorado();
+
+        negocio.agregarMaquina("Pilsener", "Rubia", 0.002);
+
+        negocio.registrarCliente("Mario", "1234567890");
+
+        negocio.cargarMaquinas();
+
+        Maquina maquina = negocio.getMaquinas().get(0);
+
+        Cliente cliente = negocio.buscarClientePorCodigo(100);
+
+        negocio.consumirCerveza(
+            100, maquina.getCodigo(), 100
+        );
+
+        assertEquals(9700, maquina.getCantidadActual(), 0.001);
+
+        assertEquals(0.2, cliente.getTotalConsumido(), 0.001);
+
+        negocio.consumirCerveza(
+            100, maquina.getCodigo(), 200
+        );
+
+        assertEquals(9500, maquina.getCantidadActual(), 0.001);
+
+        assertEquals(0.6, cliente.getTotalConsumido(), 0.001);
+    }
+    
+    @Test
+    public void testConsultarValorVendido() {
+
+        NegocioMejorado negocio = new NegocioMejorado();
+
+        negocio.agregarMaquina("Pilsener", "Rubia", 0.002);
+
+        negocio.registrarCliente("Mario", "1234567890");
+
+        negocio.registrarCliente("Andres", "0987654321");
+
+        negocio.cargarMaquinas();
+
+        Maquina maquina = negocio.getMaquinas().get(0);
+
+        negocio.consumirCerveza(
+            100, maquina.getCodigo(), 100
+        );
+
+        negocio.consumirCerveza(
+            101, maquina.getCodigo(), 200
+        );
+
+        double total = negocio.consultarValorVendido();
+
+        assertEquals(0.6, total, 0.001);
+    }
 }
