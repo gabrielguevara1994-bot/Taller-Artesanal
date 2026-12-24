@@ -23,16 +23,22 @@ public class NegocioMejorado {
 	        return codigo;
 	    }
 	    
-	    public void agregarMaquina(String nombreCerveza,
+	    public boolean agregarMaquina(String nombreCerveza,
 	            String descripcion, double precioPorMl) {
 
 	        String codigo = generarCodigo();
+
+	        if (recuperarMaquina(codigo) != null) {
+	            return false;
+	        }
 
 	        Maquina maquina = new Maquina(
 	            nombreCerveza, descripcion, precioPorMl, codigo
 	        );
 
 	        maquinas.add(maquina);
+
+	        return true;
 	    }
 	    
 	    public void cargarMaquinas() {
@@ -43,6 +49,21 @@ public class NegocioMejorado {
 
 	            maquina.llenarMaquina();
 	        }
+	    }
+	    
+	    public Maquina recuperarMaquina(String codigo) {
+
+	        for (int i = 0; i < maquinas.size(); i++) {
+
+	            Maquina maquina = maquinas.get(i);
+
+	            if (maquina.getCodigo().equals(codigo)) {
+
+	                return maquina;
+	            }
+	        }
+
+	        return null;
 	    }
 	    
 }
